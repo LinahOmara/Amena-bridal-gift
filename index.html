@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's spoil Amena 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: #FFE9EF; }
+  body {
+    font-family: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #2A1420;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #B3164F; }
+  a:hover { color: #8C0F3C; }
+  input, textarea, button { font: inherit; }
+  :focus-visible { outline: 3px solid #2A1420; outline-offset: 3px; }
+
+  .page {
+    position: relative;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    overflow: hidden;
+  }
+  .confetti {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 300px;
+    pointer-events: none;
+  }
+  .topbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #2A1420;
+    color: #FFE9EF;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tagline {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6B3A52;
+    text-align: right;
+  }
+
+  .polaroid {
+    align-self: center;
+    position: relative;
+    transform: rotate(-4deg);
+    background: #FFFFFF;
+    padding: 12px 12px 48px;
+    box-shadow: 0 12px 30px rgba(42, 20, 32, 0.18);
+    border-radius: 4px;
+    width: 274px;
+    max-width: 100%;
+  }
+  .polaroid img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: 50% 20%;
+    background: #F5D3DD;
+  }
+  .polaroid p {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #2A1420;
+  }
+
+  h1 {
+    position: relative;
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(38px, 11vw, 48px);
+    line-height: 0.98;
+    letter-spacing: -1.5px;
+  }
+  h1 span { color: #E0245E; }
+
+  form { display: flex; flex-direction: column; gap: 14px; position: relative; }
+  .card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    border: 0;
+  }
+  .card-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: #2A1420;
+  }
+  .card-label .opt { font-weight: 500; color: #6B3A52; }
+  .text-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 2px solid #2A1420;
+    border-radius: 14px;
+    font-size: 17px;
+    color: #2A1420;
+    background: #FFFFFF;
+  }
+  textarea.text-input { min-height: 120px; resize: vertical; }
+
+  .amount-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 2px solid #2A1420;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .amount-wrap input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #2A1420;
+    background: #FFFFFF;
+  }
+  .amount-wrap input:focus-visible { outline-offset: -3px; }
+  .amount-suffix {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    background: #FFE9EF;
+    font-size: 16px;
+    font-weight: 800;
+    color: #2A1420;
+  }
+
+  .gift-row { display: flex; gap: 8px; align-items: stretch; }
+  .cash-btn {
+    min-height: 52px;
+    min-width: 88px;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #2A1420;
+    cursor: pointer;
+    border: 2px solid #2A1420;
+    background: #FFFFFF;
+  }
+  .cash-btn[aria-pressed="true"] { background: #FFB800; }
+  .other-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 2px solid #F5D3DD;
+    border-radius: 14px;
+    font-size: 16px;
+    color: #2A1420;
+    background: #FFF6F8;
+  }
+  .other-input.active { border-color: #2A1420; }
+
+  .submit-btn {
+    min-height: 60px;
+    padding: 20px;
+    border: 0;
+    border-radius: 20px;
+    background: #E0245E;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #2A1420;
+  }
+  .submit-btn:disabled { opacity: 0.7; cursor: progress; }
+  .error {
+    margin: 0;
+    padding: 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #B3164F;
+  }
+  .error[hidden] { display: none; }
+
+  .thanks {
+    background: #2A1420;
+    color: #FFE9EF;
+    border-radius: 28px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+  .thanks h2 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+  .thanks p { margin: 0; font-size: 16px; line-height: 1.5; color: #F5D3DD; }
+  .thanks .pay {
+    display: block;
+    text-align: center;
+    min-height: 56px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #E0245E;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .thanks .pay:hover { color: #FFFFFF; background: #C81E52; }
+  .thanks .pay:focus-visible { outline-color: #FFE9EF; }
+  .thanks .fallback { text-align: center; font-size: 14px; }
+
+  [hidden] { display: none !important; }
+
+
+  .hero, .panel { position: relative; display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+
+  /* Laptop / desktop: photo + title on the left, form on the right */
+  @media (min-width: 900px) {
+    .page {
+      max-width: 1100px;
+      padding: 64px 56px 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+      column-gap: 80px;
+      align-items: start;
+    }
+    .confetti { height: 520px; }
+    .hero { position: sticky; top: 48px; align-items: center; gap: 36px; }
+    .topbar { align-self: stretch; }
+    .pill { font-size: 15px; padding: 10px 18px; }
+    .tagline { font-size: 16px; }
+    .polaroid { width: 360px; padding: 14px 14px 56px; }
+    .polaroid img { height: 420px; }
+    .polaroid p { font-size: 24px; }
+    h1 { font-size: 72px; text-align: center; letter-spacing: -2px; }
+    .panel { padding-top: 8px; }
+  }
+  @media (min-width: 900px) and (max-height: 820px) {
+    .polaroid { width: 300px; }
+    .polaroid img { height: 330px; }
+    h1 { font-size: 60px; }
+  }
+
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg class="confetti" aria-hidden="true" focusable="false" viewBox="0 0 430 300" preserveAspectRatio="xMidYMin meet">
+    <circle cx="40" cy="60" r="7" fill="#FFB800"></circle>
+    <rect x="360" y="40" width="14" height="6" rx="3" fill="#2F6BFF" transform="rotate(30 367 43)"></rect>
+    <circle cx="390" cy="150" r="5" fill="#E0245E"></circle>
+    <rect x="20" y="200" width="16" height="6" rx="3" fill="#00A884" transform="rotate(-25 28 203)"></rect>
+    <circle cx="330" cy="260" r="6" fill="#FFB800"></circle>
+    <rect x="70" y="20" width="12" height="5" rx="2.5" fill="#E0245E" transform="rotate(50 76 22)"></rect>
+  </svg>
+
+  <header class="hero">
+  <div class="topbar">
+    <span class="pill">Raisa Buddies</span>
+    <span class="tagline">Amena is the bride ♡</span>
+  </div>
+
+  <figure class="polaroid" style="margin:0 auto">
+    <img src="amena.jpg" width="615" height="900" alt="Amena, the bride">
+    <figcaption>
+      <p>Amena</p>
+    </figcaption>
+  </figure>
+
+  <h1>Let's spoil <span>the bride</span></h1>
+  </header>
+
+  <main class="panel">
+
+  <div id="thanks" class="thanks" role="status" hidden>
+    <h2 id="thanks-title">You're in!</h2>
+    <p>Thank you! Last step: send your share with InstaPay.</p>
+    <a class="pay" href="https://ipn.eg/S/linah.omara.ca/instapay/8R3eBd" target="_blank" rel="noopener">Pay with InstaPay →</a>
+    <p class="fallback">or send to linah.omara.ca@instapay</p>
+  </div>
+
+  <form id="gift-form" name="amena-gift" novalidate>
+
+    <div class="card">
+      <label class="card-label" for="cf-name">01 · Who are you?</label>
+      <input class="text-input" id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+    </div>
+
+    <div class="card">
+      <label class="card-label" for="cf-amt">02 · How much are you chipping in?</label>
+      <div class="amount-wrap">
+        <input id="cf-amt" name="amount" type="number" min="1" step="any" inputmode="numeric" placeholder="0" required>
+        <span class="amount-suffix" aria-hidden="true">EGP</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-label" id="gift-label">03 · Gift idea?</span>
+      <div class="gift-row" role="group" aria-labelledby="gift-label">
+        <button type="button" class="cash-btn" id="cash-btn" aria-pressed="true">Cash</button>
+        <input class="other-input" id="cf-gift-other" name="gift_other" type="text" placeholder="or another idea…" aria-label="Other gift idea">
+      </div>
+      <input type="hidden" name="gift" id="cf-gift" value="Cash">
+    </div>
+
+    <div class="card">
+      <label class="card-label" for="cf-msg">04 · Wanna send Amena a message? <span class="opt">(optional)</span></label>
+      <textarea class="text-input" id="cf-msg" name="message" rows="4" placeholder="Write something sweet (or funny)…"></textarea>
+    </div>
+
+    <p class="error" id="form-error" role="alert" hidden>Something went wrong, please try again.</p>
+
+    <button class="submit-btn" id="submit-btn" type="submit">Count me in!</button>
+  </form>
+  </main>
+</div>
+
+<script>
+(function () {
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfRIiE69SYIa04nCXfD1MVtpFyAEkRtM6N9ifjzjXPC_ty5Nw/formResponse';
+  var form = document.getElementById('gift-form');
+  var nameInput = document.getElementById('cf-name');
+  var amtInput = document.getElementById('cf-amt');
+  var cashBtn = document.getElementById('cash-btn');
+  var otherInput = document.getElementById('cf-gift-other');
+  var giftHidden = document.getElementById('cf-gift');
+  var msgInput = document.getElementById('cf-msg');
+  var submitBtn = document.getElementById('submit-btn');
+  var errorEl = document.getElementById('form-error');
+  var thanks = document.getElementById('thanks');
+  var thanksTitle = document.getElementById('thanks-title');
+  var submitLabel = submitBtn.textContent;
+
+  function setCash(on) {
+    cashBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    otherInput.classList.toggle('active', !on);
+  }
+
+  // Cash selected by default: gift = "Cash".
+  cashBtn.addEventListener('click', function () {
+    otherInput.value = '';
+    giftHidden.value = 'Cash';
+    setCash(true);
+  });
+
+  // Typing an idea deselects Cash and sets gift to the idea.
+  // Clearing the idea text falls back to Cash so gift is never empty.
+  otherInput.addEventListener('input', function () {
+    var idea = otherInput.value.trim();
+    if (idea) {
+      giftHidden.value = idea;
+      setCash(false);
+    } else {
+      giftHidden.value = 'Cash';
+      setCash(true);
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorEl.hidden = true;
+
+    if (!form.reportValidity()) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    var body = new URLSearchParams();
+    body.append('entry.1906388507', nameInput.value.trim());
+    body.append('entry.243027621', amtInput.value.trim());
+    body.append('entry.22948573', giftHidden.value.trim() || 'Cash');
+    body.append('entry.2072660994', msgInput.value.trim());
+
+    // Google Forms does not send back a readable reply (no-cors), so a
+    // finished request is treated as success; network failures still show the error.
+    fetch(FORM_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    }).then(function () {
+      thanksTitle.textContent = "You're in, " + nameInput.value.trim() + '!';
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function () {
+      errorEl.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+    });
+  });
+})();
+</script>
+</body>
+</html>
